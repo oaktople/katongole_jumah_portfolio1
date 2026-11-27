@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10120e">
+  <meta name="description" content="The personal portfolio of Katongole Jumah — technology, digital solutions, business operations and innovation.">
+  <title>Katongole Jumah — Technology & Innovation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f5f3eb;--paper:#fffef9;--ink:#171914;--muted:#686b60;
+      --lime:#d8ed36;--lime2:#b9d51e;--dark:#10120e;--line:#deded2;
+      --radius:22px;--shadow:0 22px 60px rgba(19,24,10,.10);
+      --mono:"DM Mono",monospace;--sans:"Manrope",sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .progress{position:fixed;z-index:99;left:0;top:0;height:3px;width:0;background:var(--lime)}
+    .nav-wrap{position:fixed;z-index:50;top:14px;left:0;right:0;padding:0 5vw}
+    nav{max-width:1220px;margin:auto;display:flex;align-items:center;justify-content:space-between;
+      background:rgba(17,19,14,.88);backdrop-filter:blur(18px);color:#fff;border:1px solid rgba(255,255,255,.1);
+      border-radius:999px;padding:10px 13px 10px 20px;box-shadow:0 10px 30px #0002}
+    .brand{font-weight:800;letter-spacing:-.7px;font-size:14px}.brand span{color:var(--lime)}
+    .nav-links{display:flex;align-items:center;gap:24px;font:11px var(--mono);color:#c9cabe}
+    .nav-links a{transition:color .2s}.nav-links a:hover{color:var(--lime)}
+    .nav-cta,.btn{border:0;background:var(--lime);color:#15170f;padding:12px 17px;border-radius:999px;
+      font-weight:800;font-size:12px;display:inline-flex;align-items:center;gap:9px;cursor:pointer;transition:.25s}
+    .nav-cta:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px #d8ed3655}
+    .menu-btn{display:none;background:transparent;color:white;border:0;font-size:22px}
+    .hero{min-height:740px;background:var(--dark);color:white;position:relative;overflow:hidden;padding:150px 7vw 85px}
+    .hero:before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;right:-130px;top:80px;
+      background:radial-gradient(circle,rgba(216,237,54,.18),rgba(216,237,54,.04) 45%,transparent 70%)}
+    .hero:after{content:"";position:absolute;inset:0;opacity:.12;pointer-events:none;
+      background-image:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px);
+      background-size:58px 58px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+    .hero-inner{max-width:1220px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center;position:relative;z-index:2}
+    .eyebrow{font:11px var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--lime);display:flex;gap:12px;align-items:center}
+    .eyebrow:before{content:"";height:1px;width:34px;background:var(--lime)}
+    h1{font-size:clamp(54px,8vw,108px);line-height:.94;letter-spacing:-7px;margin:25px 0 22px;font-weight:800}
+    h1 em{font-style:normal;color:var(--lime)}
+    .hero-lead{max-width:630px;color:#c8cabe;font-size:16px;line-height:1.8}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+    .btn-ghost{border:1px solid #ffffff50;color:white;background:#ffffff08;padding:12px 17px;border-radius:999px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:9px;transition:.25s}
+    .btn-ghost:hover{background:#ffffff18;transform:translateY(-3px)}
+    .hero-meta{display:flex;gap:28px;margin-top:52px;flex-wrap:wrap}
+    .meta-item{border-left:1px solid #ffffff35;padding-left:13px}
+    .meta-item strong{display:block;font-size:18px;color:var(--lime)}
+    .meta-item span{font:10px var(--mono);color:#aeb2a5;text-transform:uppercase;letter-spacing:1px}
+    .portrait-stage{position:relative;max-width:390px;margin:0 auto}
+    .portrait-frame{padding:12px;border:1px solid #ffffff30;border-radius:34px;transform:rotate(2deg);background:#ffffff0a;box-shadow:0 35px 90px #0008}
+    .portrait-frame img{width:100%;display:block;border-radius:25px;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;filter:saturate(.92)}
+    .orbit-tag{position:absolute;background:var(--lime);color:#15170f;padding:12px 16px;border-radius:14px;font:10px var(--mono);font-weight:500;box-shadow:var(--shadow)}
+    .tag-top{top:35px;right:-35px;transform:rotate(5deg)}.tag-bottom{bottom:35px;left:-42px;transform:rotate(-5deg)}
+    .float-dot{position:absolute;width:12px;height:12px;background:var(--lime);border-radius:50%;right:8%;bottom:12%;box-shadow:0 0 30px var(--lime)}
+    .ticker{overflow:hidden;background:var(--lime);color:#171914;padding:14px 0;font:11px var(--mono);letter-spacing:1.5px}
+    .ticker-track{display:flex;gap:34px;white-space:nowrap;animation:marquee 28s linear infinite;width:max-content}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+    section.content{padding:105px 7vw}
+    .container{max-width:1220px;margin:auto}
+    .section-kicker{font:10px var(--mono);letter-spacing:2px;color:#858878;text-transform:uppercase}
+    .section-title{font-size:clamp(36px,5vw,62px);letter-spacing:-3px;line-height:1.03;margin:13px 0 20px}
+    .section-title span{color:#91a900}
+    .intro-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
+    .intro-copy{font-size:15px;line-height:1.9;color:#55594e}
+    .quote{margin-top:28px;border-left:3px solid var(--lime2);padding:5px 0 5px 18px;font-weight:700;font-size:18px;line-height:1.5}
+    .pill-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
+    .pill{font:10px var(--mono);padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:#ffffff80;color:#45483e}
+    .dark-section{background:var(--dark);color:white}
+    .dark-section .section-title{color:white}.dark-section .section-kicker{color:#aab09b}
+    .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:42px}
+    .skill{min-height:130px;padding:20px;border:1px solid #ffffff20;border-radius:18px;background:#ffffff08;transition:.25s}
+    .skill:hover{border-color:var(--lime);transform:translateY(-5px);background:#d8ed360d}
+    .skill .num{font:10px var(--mono);color:var(--lime)}
+    .skill h3{font-size:15px;margin:18px 0 7px}.skill p{font-size:11px;color:#aeb2a5;line-height:1.6;margin:0}
+    .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px;margin-top:42px}
+    .project{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:27px;position:relative;overflow:hidden;min-height:220px;transition:.3s}
+    .project:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#c4d52e}
+    .project:after{content:"";position:absolute;width:140px;height:140px;border:1px solid #dfe7a1;border-radius:50%;right:-65px;bottom:-75px;box-shadow:0 0 0 18px #d8ed3610,0 0 0 36px #d8ed3608}
+    .project-top{display:flex;justify-content:space-between;align-items:center}
+    .project-icon{width:42px;height:42px;border-radius:13px;background:var(--lime);display:grid;place-items:center;font-size:19px}
+    .project-type{font:9px var(--mono);color:#8b8d80;text-transform:uppercase;letter-spacing:1px}
+    .project h3{font-size:20px;letter-spacing:-.6px;margin:24px 0 9px}
+    .project p{font-size:12px;color:#66695f;line-height:1.75;max-width:460px;margin:0}
+    .timeline{margin-top:42px;border-top:1px solid #ffffff25}
+    .timeline-item{display:grid;grid-template-columns:190px 1fr;gap:35px;padding:27px 0;border-bottom:1px solid #ffffff25}
+    .timeline-date{font:10px var(--mono);color:var(--lime);text-transform:uppercase;letter-spacing:1px}
+    .timeline h3{margin:0 0 8px;font-size:18px}.timeline p{margin:0;color:#b5b8ac;font-size:12px;line-height:1.8}
+    .edu-card{background:var(--lime);color:#171914;border-radius:var(--radius);padding:28px;display:flex;justify-content:space-between;gap:20px;align-items:center;margin-top:38px}
+    .edu-card h3{margin:0 0 6px;font-size:21px}.edu-card p{margin:0;font-size:12px}
+    .edu-date{font:11px var(--mono);white-space:nowrap}
+    .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:35px}
+    .cert{border:1px solid var(--line);border-radius:17px;padding:20px;background:#ffffff90}
+    .cert small{font:9px var(--mono);color:#8c907f}.cert h3{font-size:15px;margin:13px 0 6px}.cert p{font-size:11px;color:var(--muted);margin:0}
+    .contact-section{background:var(--lime);color:#171914}
+    .contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+    .contact-section .section-kicker{color:#555c2c}.contact-section .section-title span{color:#fff}
+    .contact-copy{font-size:14px;line-height:1.8;max-width:480px}
+    .contact-list{display:grid;gap:11px}
+    .contact-link{background:#171914;color:white;padding:16px 18px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;transition:.2s}
+    .contact-link:hover{transform:translateX(5px);background:#2c3120}
+    .contact-link span:first-child{color:#c6c9b8;font:10px var(--mono);text-transform:uppercase}
+    footer{background:var(--dark);color:#aeb2a5;padding:27px 7vw;font:10px var(--mono)}
+    .footer-inner{max-width:1220px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .backtop{position:fixed;bottom:22px;right:22px;width:43px;height:43px;border:0;border-radius:50%;background:var(--lime);font-size:18px;cursor:pointer;box-shadow:var(--shadow);z-index:30}
+
+    .typing-caret{display:inline-block;width:4px;height:.82em;background:var(--lime);margin-left:7px;vertical-align:-.02em;animation:caretBlink .78s steps(1) infinite}
+    @keyframes caretBlink{50%{opacity:0}}
+    .whatsapp-cta{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid #83d9a1;
+      color:#c8f5d7;border-radius:999px;font-size:12px;font-weight:800;opacity:0;transform:translateY(12px);
+      animation:waFadeIn .8s ease 1.15s forwards;transition:background .25s,transform .25s,box-shadow .25s}
+    .whatsapp-cta:hover{background:#1e9e5a24;transform:translateY(-4px);box-shadow:0 12px 28px #1e9e5a30}
+    .wa-icon{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#102017;font-size:15px}
+    .wa-label{animation:labelGlow 3.4s ease-in-out 2s infinite}
+    @keyframes waFadeIn{to{opacity:1;transform:translateY(0)}}
+    @keyframes labelGlow{0%,100%{opacity:1}50%{opacity:.65}}
+    .project,.skill,.cert,.edu-card,.portrait-frame{transform-style:preserve-3d;will-change:transform}
+    .project,.skill,.cert{transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s,border-color .3s,background .3s}
+    .project:hover,.skill:hover,.cert:hover{box-shadow:0 22px 48px rgba(20,25,10,.15)}
+    .project:before,.skill:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+      background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(216,237,54,.14),transparent 60%)}
+    .project:hover:before,.skill:hover:before{opacity:1}
+    .reveal{transform:translateY(34px) scale(.985);filter:blur(3px)}
+    .reveal.visible{transform:translateY(0) scale(1);filter:blur(0)}
+    .hero-inner>div:first-child{animation:heroRise .9s cubic-bezier(.2,.75,.25,1) both}
+    .portrait-stage{animation:portraitRise 1.1s .15s cubic-bezier(.2,.75,.25,1) both}
+    @keyframes heroRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes portraitRise{from{opacity:0;transform:translateY(30px) rotate(2deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+    @media(max-width:850px){
+      .hero-inner,.intro-grid,.contact-layout{grid-template-columns:1fr}
+      .hero{padding-top:135px}.hero-inner{gap:55px}.portrait-stage{max-width:310px}
+      .intro-grid{gap:20px}.skills-grid{grid-template-columns:repeat(2,1fr)}
+      .nav-links{display:none;position:absolute;top:62px;left:5vw;right:5vw;background:#171914;padding:20px;border-radius:18px;flex-direction:column;align-items:flex-start}
+      .nav-links.open{display:flex}.menu-btn{display:block}.nav-cta{display:none}
+    }
+    @media(max-width:560px){
+      section.content{padding:75px 6vw}.hero{padding-left:6vw;padding-right:6vw;min-height:auto}
+      h1{letter-spacing:-4px}.hero-meta{gap:16px}.projects-grid,.cert-grid{grid-template-columns:1fr}
+      .timeline-item{grid-template-columns:1fr;gap:10px}.edu-card{align-items:flex-start;flex-direction:column}
+      .skills-grid{gap:9px}.skill{padding:15px;min-height:125px}.tag-top{right:-12px}.tag-bottom{left:-18px}
+      .footer-inner{flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="nav-wrap">
+    <nav>
+      <a class="brand" href="#home">KJ<span>.</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">ABOUT</a><a href="#skills">CAPABILITIES</a><a href="#work">EXPERIENCE</a>
+        <a href="#projects">PROJECTS</a><a href="#contact">CONTACT</a>
+      </div>
+      <a class="nav-cta" href="assets/Katongole-Jumah-CV.pdf" download>DOWNLOAD CV ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    </nav>
+  </div>
+
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">PORTFOLIO / 2026 — KAMPALA, UGANDA</div>
+        <h1>Ideas into<br><em><span id="typedText">impact.</span><span class="typing-caret" aria-hidden="true"></span></em></h1>
+        <p class="hero-lead">I'm <strong>Katongole Jumah</strong> — an innovation-minded technology and business enthusiast building digital experiences, exploring automation and turning practical ideas into useful solutions.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#projects">EXPLORE MY WORK <span>↘</span></a>
+          <a class="btn-ghost" href="assets/Katongole-Jumah-CV.pdf" download>GET MY CV ↓</a>
+          <a class="whatsapp-cta" href="https://wa.me/256770618553?text=Hello%20Katongole%2C%20I%20visited%20your%20portfolio." target="_blank" rel="noopener">
+            <span class="wa-icon">✆</span><span class="wa-label">Let's talk on WhatsApp</span><span>↗</span>
+          </a>
+        </div>
+        <div class="hero-meta">
+          <div class="meta-item"><strong>01</strong><span>Curious thinker</span></div>
+          <div class="meta-item"><strong>02</strong><span>Builder mindset</span></div>
+          <div class="meta-item"><strong>03</strong><span>Purpose driven</span></div>
+        </div>
+      </div>
+      <div class="portrait-stage">
+        <div class="portrait-frame"><img src="assets/2ojhoi.jpg" alt="Portrait of Katongole Jumah"></div>
+        <div class="orbit-tag tag-top">TECH × BUSINESS × IDEAS</div>
+        <div class="orbit-tag tag-bottom">LEARN. BUILD. IMPROVE.</div>
+        <div class="float-dot"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker"><div class="ticker-track">
+    <span>WEB DEVELOPMENT ✳</span><span>ARDUINO & IoT ✳</span><span>BUSINESS SYSTEMS ✳</span><span>DATA & ANALYSIS ✳</span><span>CREATIVE PROBLEM SOLVING ✳</span>
+    <span>WEB DEVELOPMENT ✳</span><span>ARDUINO & IoT ✳</span><span>BUSINESS SYSTEMS ✳</span><span>DATA & ANALYSIS ✳</span><span>CREATIVE PROBLEM SOLVING ✳</span>
+  </div></div>
+
+  <section class="content" id="about">
+    <div class="container intro-grid">
+      <div class="reveal">
+        <div class="section-kicker">01 / THE PERSON BEHIND THE IDEAS</div>
+        <h2 class="section-title">Curiosity with<br><span>a purpose.</span></h2>
+        <div class="quote">“I believe good ideas should move beyond imagination and become solutions people can use.”</div>
+      </div>
+      <div class="reveal">
+        <p class="intro-copy">I am a self-driven and adaptable individual with practical interests across technology, business operations, digital transformation and entrepreneurship. My work and project interests include data entry, accounting support, web development, digital design, database management and technology-enabled management concepts.</p>
+        <p class="intro-copy">I enjoy understanding how systems work, identifying opportunities for improvement and learning the tools needed to build solutions. I value accountability, clear communication, teamwork and purposeful execution — and I approach every responsibility with dedication and a willingness to grow.</p>
+        <div class="pill-row"><span class="pill">Kampala, Uganda</span><span class="pill">English</span><span class="pill">Luganda</span><span class="pill">Open to opportunities</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content dark-section" id="skills">
+    <div class="container">
+      <div class="section-kicker reveal">02 / WHAT I BRING</div>
+      <h2 class="section-title reveal">A versatile <span>toolkit.</span></h2>
+      <p class="intro-copy reveal" style="color:#b5b8ac;max-width:650px">A blend of technical foundations, business awareness and people skills — ready to be applied, strengthened and developed through meaningful work.</p>
+      <div class="skills-grid">
+        <article class="skill reveal"><div class="num">01 / DIGITAL</div><h3>Web development</h3><p>HTML, CSS, JavaScript, responsive layouts and web design.</p></article>
+        <article class="skill reveal"><div class="num">02 / SYSTEMS</div><h3>IoT & automation</h3><p>Arduino-based concepts, connected systems and automation thinking.</p></article>
+        <article class="skill reveal"><div class="num">03 / DATA</div><h3>Data & information</h3><p>Data entry, analysis, database management and business dashboards.</p></article>
+        <article class="skill reveal"><div class="num">04 / DELIVERY</div><h3>Project management</h3><p>Planning, coordination, time management and task follow-through.</p></article>
+        <article class="skill reveal"><div class="num">05 / BUSINESS</div><h3>Business operations</h3><p>Accounting support, entrepreneurship and practical business thinking.</p></article>
+        <article class="skill reveal"><div class="num">06 / CREATIVE</div><h3>Problem solving</h3><p>Critical thinking, adaptability and creative solution development.</p></article>
+        <article class="skill reveal"><div class="num">07 / PEOPLE</div><h3>Communication</h3><p>Team leadership, collaboration and clear professional communication.</p></article>
+        <article class="skill reveal"><div class="num">08 / PRODUCTIVITY</div><h3>Digital productivity</h3><p>Microsoft Office Suite, computer operations and fast typing.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="content" id="work">
+    <div class="container">
+      <div class="section-kicker reveal">03 / PRACTICAL EXPERIENCE</div>
+      <h2 class="section-title reveal">Learning by <span>doing.</span></h2>
+      <div class="timeline">
+        <div class="timeline-item reveal"><div class="timeline-date">BUSINESS SUPPORT</div><div><h3>Accounting & Data Entry Clerk — Muzanveri Fashions</h3><p>Business information entry and organisation, record handling and accounting-related clerical support. Focused on accuracy, orderly documentation and dependable day-to-day support.</p></div></div>
+        <div class="timeline-item reveal"><div class="timeline-date">TECHNOLOGY PROJECTS</div><div><h3>Automated Management & Technology Concepts</h3><p>Exploring digital tools and technology-led approaches to management workflows, including concepts involving connected devices, Arduino automation and digital systems.</p></div></div>
+        <div class="timeline-item reveal"><div class="timeline-date">DIGITAL DEVELOPMENT</div><div><h3>Web Development & Design</h3><p>Developing web-based projects using HTML, CSS and JavaScript, with attention to clear interfaces, functional layouts and practical user experiences.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content" id="projects" style="padding-top:40px">
+    <div class="container">
+      <div class="section-kicker reveal">04 / SELECTED INITIATIVES</div>
+      <h2 class="section-title reveal">Ideas in <span>motion.</span></h2>
+      <div class="projects-grid">
+        <article class="project reveal"><div class="project-top"><div class="project-icon">◈</div><span class="project-type">Business / Digital</span></div><h3>Oak Business Consulting & Digital Solutions</h3><p>A business and digital-solutions initiative focused on helping organisations present services and explore practical digital tools.</p></article>
+        <article class="project reveal"><div class="project-top"><div class="project-icon">✳</div><span class="project-type">AI / Concept</span></div><h3>Dexter AI Concept</h3><p>An exploratory AI assistant concept focused on intelligent interaction, interface design and technology integration.</p></article>
+        <article class="project reveal"><div class="project-top"><div class="project-icon">⌘</div><span class="project-type">Engineering / Innovation</span></div><h3>CCAM Engineering Concepts</h3><p>Engineering and innovation concepts exploring technical systems and future-oriented designs.</p></article>
+        <article class="project reveal"><div class="project-top"><div class="project-icon">⌁</div><span class="project-type">IoT / Automation</span></div><h3>Arduino Automation System — CCAM</h3><p>Automation concepts using Arduino and IoT principles to connect devices and support practical control systems.</p></article>
+        <article class="project reveal"><div class="project-top"><div class="project-icon">▧</div><span class="project-type">Web / Design</span></div><h3>Web Development & Design Projects</h3><p>Website and interface projects applying front-end development, responsive design and digital creativity.</p></article>
+        <article class="project reveal"><div class="project-top"><div class="project-icon">▤</div><span class="project-type">Data / Business</span></div><h3>Business Analysis Dashboards</h3><p>Dashboard concepts for organising, presenting and interpreting business information to support clearer decisions.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="content dark-section" id="education">
+    <div class="container">
+      <div class="section-kicker reveal">05 / LEARNING & RECOGNITION</div>
+      <h2 class="section-title reveal">Building the <span>foundation.</span></h2>
+      <div class="edu-card reveal"><div><h3>Advanced Level (S6 / A-Level)</h3><p>Mbogo Mixed Secondary School · Kawanda, Kawempe</p></div><div class="edu-date">2025 — 2026</div></div>
+      <div class="cert-grid">
+        <article class="cert reveal"><small>CERTIFICATION / 2026</small><h3>UPSTU Science Fair</h3><p>Science fair certification</p></article>
+        <article class="cert reveal"><small>CERTIFICATION / 2026</small><h3>ISCC Coding Competition</h3><p>Coding competition certification</p></article>
+        <article class="cert reveal"><small>CERTIFICATION / 2025</small><h3>SESSEMAT Science Fair</h3><p>Science fair certification</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="content contact-section" id="contact">
+    <div class="container contact-layout">
+      <div class="reveal">
+        <div class="section-kicker">06 / LET'S CONNECT</div>
+        <h2 class="section-title">Have a good<br><span>challenge?</span></h2>
+        <p class="contact-copy">I'm interested in opportunities to learn, contribute and build practical solutions across technology, digital services and business. Reach out to discuss a role, project or collaboration.</p>
+        <a class="btn" href="mailto:jumahkatongole1@gmail.com">START A CONVERSATION ↗</a>
+      </div>
+      <div class="contact-list reveal">
+        <a class="contact-link" href="tel:+256770617553"><span>PHONE / 01</span><strong>0770618553 ↗</strong></a>
+        <a class="contact-link" href="tel:+256747361054"><span>PHONE / 02</span><strong>0747361054 ↗</strong></a>
+        <a class="contact-link" href="mailto:jumahkatongole1@gmail.com"><span>EMAIL</span><strong>jumahkatongole1@gmail.com ↗</strong></a>
+        <a class="contact-link" href="https://oaktople.github.io/oak-business-consulting-and-digital-solutions/" target="_blank" rel="noopener"><span>BUSINESS PORTFOLIO</span><strong>Oak Digital Solutions ↗</strong></a>
+        <div class="contact-link"><span>LOCATION</span><strong>Kampala, Uganda</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="footer-inner"><span>© <span id="year"></span> KATONGOLE JUMAH / PERSONAL PORTFOLIO</span><span>BUILT WITH CURIOSITY, CODE & PURPOSE.</span><a href="#home">BACK TO TOP ↑</a></div></footer>
+  <button class="backtop" id="backtop" aria-label="Back to top">↑</button>
+  <script>
+    const progress=document.getElementById('progress');
+    const navLinks=document.getElementById('navLinks');
+    document.getElementById('year').textContent=new Date().getFullYear();
+
+    window.addEventListener('scroll',()=>{
+      const max=document.documentElement.scrollHeight-window.innerHeight;
+      progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%';
+    },{passive:true});
+
+    document.getElementById('menuBtn').addEventListener('click',()=>navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+    document.getElementById('backtop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+    // Rotating typewriter phrases with a blinking terminal-style cursor.
+    const typed=document.getElementById('typedText');
+    const phrases=['impact.','innovation.','digital solutions.','better systems.'];
+    let phraseIndex=0, charIndex=phrases[0].length, deleting=true;
+    function typeLoop(){
+      const phrase=phrases[phraseIndex];
+      if(deleting){
+        charIndex--;
+        typed.textContent=phrase.slice(0,Math.max(0,charIndex));
+        if(charIndex<=0){deleting=false;phraseIndex=(phraseIndex+1)%phrases.length;setTimeout(typeLoop,350);return;}
+        setTimeout(typeLoop,48);
+      }else{
+        const next=phrases[phraseIndex];
+        charIndex++;
+        typed.textContent=next.slice(0,charIndex);
+        if(charIndex>=next.length){deleting=true;setTimeout(typeLoop,1550);return;}
+        setTimeout(typeLoop,88);
+      }
+    }
+    setTimeout(typeLoop,1900);
+
+    // Scroll-in transitions, with a graceful fallback for older browsers.
+    const revealItems=document.querySelectorAll('.reveal');
+    if('IntersectionObserver' in window){
+      const observer=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
+        });
+      },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+      revealItems.forEach(el=>observer.observe(el));
+    }else{revealItems.forEach(el=>el.classList.add('visible'));}
+
+    // Soft cursor spotlight and restrained tilt on selected cards.
+    const hoverCards=document.querySelectorAll('.project,.skill,.cert');
+    hoverCards.forEach(card=>{
+      card.addEventListener('pointermove',e=>{
+        const r=card.getBoundingClientRect();
+        card.style.setProperty('--mx',(e.clientX-r.left)+'px');
+        card.style.setProperty('--my',(e.clientY-r.top)+'px');
+        if(e.pointerType==='mouse'){
+          const x=(e.clientX-r.left)/r.width-.5;
+          const y=(e.clientY-r.top)/r.height-.5;
+          card.style.transform=`perspective(900px) rotateX(${(-y*3).toFixed(2)}deg) rotateY(${(x*3).toFixed(2)}deg) translateY(-4px)`;
+        }
+      });
+      card.addEventListener('pointerleave',()=>{card.style.transform='';});
+    });
+  </script>
+</body>
+</html>
